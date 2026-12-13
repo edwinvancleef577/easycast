@@ -4,7 +4,7 @@
 
 EasyCast assigns spells and actions to mouse buttons, the mouse wheel and additional keyboard keys. Heal and buff friendly units, attack enemies, and keep the familiar interface instead of replacing it with another set of unit frames.
 
-**Version:** 0.7.38-alpha · **Author:** VanCleef
+**Version:** 0.7.41-alpha · **Author:** VanCleef
 
 ## Screenshots
 
@@ -78,6 +78,8 @@ World casting is **off by default**. Enable it under **Options** after configuri
 For hostile world targets, choose **Select first** or **Direct**. Select first lets a left-click select a different enemy before casting on a subsequent click. Direct selects and casts when the client provides a reliable target identity. Without that identity, selecting the target first remains necessary.
 
 A friendly world unit takes priority when the exact input has a friendly binding. If that input has no friendly binding and an enemy is selected, EasyCast can use the selected enemy instead. Friendly casts restore the previous selection after the cast attempt.
+
+**Vendors and quest givers:** Right-click them normally in the world. EasyCast leaves the original WoW binding active for NPC interactions, even with an enemy selected. If the client cannot report NPC services, this applies to all non-attackable NPCs. Players, player-controlled pets, explicit self-casts, other buttons and unit frames keep their normal bindings.
 
 ### 3. Set self-cast and bypass modifiers
 

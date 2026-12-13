@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.41-alpha
+
+- Kept world right-click available for vendors, quest givers and other service NPCs. Without NPC service data, non-attackable NPCs receive the same protection.
+- Hid the corresponding right-click hint in both tooltip layouts while WoW owns the interaction.
+
 ## 0.7.38-alpha
 
 - Integrated native two-button running into normal world casting, including when hovering a selected enemy.

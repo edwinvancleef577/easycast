@@ -141,6 +141,22 @@ function E:SelfCastRequested(prefix)
     local key=self.db.world.selfModifier
     return key and key~="none" and (prefix or self:Key(""))==key
 end
+-- Leave the original binding in place *before* DOWN. Cancelling a spell
+-- on UP is too late for WoW to open a vendor or quest dialogue.
+function E:WorldNpcInteraction(unit)
+    if not unit or not UnitExists(unit) or UnitCanAttack("player",unit) then return false end
+    if UnitIsUnit(unit,"player") or UnitIsUnit(unit,"pet") then return false end
+    local player=UnitIsPlayer and UnitIsPlayer(unit)
+    local controlled=UnitPlayerControlled and UnitPlayerControlled(unit)
+    if player==1 or player==true or controlled==1 or controlled==true then return false end
+    -- Optional client extension. Do not depend on localized names or titles.
+    if type(GetUnitField)=="function" then
+        local ok,flags=pcall(GetUnitField,unit,"npcFlags")
+        if ok and type(flags)=="number" and flags>=0 then return flags>0 end
+    end
+    -- Without service flags reserve right-click for non-player NPCs.
+    return type(UnitIsPlayer)=="function" or type(UnitPlayerControlled)=="function"
+end
 function E:ResolveWorldTarget(button,allowCache,prefix)
     if self:BypassRequested() or self:BypassRequested(prefix) then return nil,nil,"EasyCast-Aussetztaste gehalten" end
     if self.worldBlocked then return nil,nil,"Client-Sperre: "..self.worldBlocked end
@@ -164,6 +180,10 @@ function E:ResolveWorldTarget(button,allowCache,prefix)
             h=candidate; unit=self:IdentityUnit(h); mode="snapshot"
             if not unit then return nil,nil,"Letzte Maus-Einheit nicht mehr eindeutig erreichbar" end
         end
+    end
+    -- Check live neutral units too, before falling back to a selected enemy.
+    if button=="RightButton" and self:WorldNpcInteraction(hover or unit) then
+        return nil,nil,"NPC-Interaktion: Rechtsklick bleibt bei WoW"
     end
     -- An explicit self modifier separates the player's model from the enemy
     -- behind it during combat. Other friendly mouse targets still take priority.

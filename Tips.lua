@@ -7,6 +7,7 @@ function E:TipEntries(kind,unit,world,preview)
     local out={}; local prefix=preview and (self.tipPreviewModifier or "") or self:Key("")
     for _,button in ipairs(self:InputButtons()) do
         local key=prefix..button[1]; local value=self.db.bindings[kind][key]
+        if world and not preview and button[1]=="RightButton" and self:WorldNpcInteraction(unit) then value=nil end
         if value then
             local info=self:BindingInfo(value)
             local range=not preview and self:BindingRange(value,info,unit) or nil
