@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.42-alpha
+
+- Recognize client blocks reported under a lowercase addon name so world casting pauses as intended.
+- Document how to resolve a launcher folder name mismatch on Linux.
+
 ## 0.7.41-alpha
 
 - Kept world right-click available for vendors, quest givers and other service NPCs. Without NPC service data, non-attackable NPCs receive the same protection.

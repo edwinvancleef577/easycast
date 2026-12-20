@@ -55,7 +55,9 @@ function E:TestPhase(phase)
     self:Print(help[self.db.diagnosticTest.phase] or "Testphase geändert")
 end
 function E:BlockedAction(addon,fn)
-    if addon~="EasyCast" then self:TestLog("ANDERES ADDON GESPERRT",tostring(addon).." · "..tostring(fn)); return end
+    if type(addon)~="string" or string.lower(addon)~="easycast" then
+        self:TestLog("ANDERES ADDON GESPERRT",tostring(addon).." · "..tostring(fn)); return
+    end
     self.worldBlocked=tostring(fn or self.activeAPI or "unbekannte Funktion")
     self.lastBlock={name=self.worldBlocked,api=self.activeAPI or "kein aktiver instrumentierter Aufruf",
         lastAPI=self.lastAPI or "keiner",origin=self.castOrigin or "Eingabe / Konfiguration"}

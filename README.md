@@ -4,7 +4,7 @@
 
 EasyCast assigns spells and actions to mouse buttons, the mouse wheel and additional keyboard keys. Heal and buff friendly units, attack enemies, and keep the familiar interface instead of replacing it with another set of unit frames.
 
-**Version:** 0.7.41-alpha · **Author:** VanCleef
+**Version:** 0.7.42-alpha · **Author:** VanCleef
 
 ## Screenshots
 
@@ -43,6 +43,8 @@ Add this Git URL in the launcher's addon manager:
 `https://github.com/edwinvancleef577/EasyCast.git`
 
 Use the capitalization shown above, especially on case-sensitive systems. The repository root contains `EasyCast.toc`, Lua files and `Media/`, so the launcher can clone and update it directly.
+
+If the launcher reports **Missing .toc file** on Linux and you have `easycast/EasyCast.toc`, close the game and launcher. Rename the outer folder from `easycast` to `EasyCast` if that destination does not already exist. Restart the launcher and check for updates.
 
 If an earlier attempt shows **Failed to install**, close the game, back up your existing addon folder outside `Interface/AddOns`, remove the failed entry in the launcher and add the URL again. Keep the game's `WTF` folder / SavedVariables; they contain your settings. A manually installed copy may need the same one-time replacement before the launcher can manage it.
 

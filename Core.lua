@@ -1,5 +1,5 @@
 -- Independent implementation; no Puppeteer source or artwork is included.
-EasyCast = {version="0.7.41-alpha", frames={}, spells={}, spellList={}, buttons={
+EasyCast = {version="0.7.42-alpha", frames={}, spells={}, spellList={}, buttons={
     {"LeftButton","Links"}, {"RightButton","Rechts"}, {"MiddleButton","Mitte"},
     {"Button4","Maus 4"}, {"Button5","Maus 5"}, {"MOUSEWHEELUP","Rad hoch"}, {"MOUSEWHEELDOWN","Rad runter"}},
     modifiers={"", "SHIFT-", "CTRL-", "ALT-", "CTRL-SHIFT-", "ALT-SHIFT-", "ALT-CTRL-", "ALT-CTRL-SHIFT-"}}
